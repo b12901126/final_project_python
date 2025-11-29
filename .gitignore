@@ -1,0 +1,13 @@
+# Mac system files
+.DS_Store
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Virtual Environment (DO NOT UPLOAD THIS)
+venv/
+.env
+
+# Ignore the images folder
+data/
