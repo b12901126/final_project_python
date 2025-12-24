@@ -9,9 +9,9 @@ DATASET_SIZE = 100       # How many images per sign?
 # CAMERA SETTINGS:
 # Use 0 for Windows or Standard Webcam
 # Use 1 for Mac if 0 opens your iPhone camera
-CAMERA_INDEX = 1         
-CLASSES_TO_COLLECT = [0, 1, 2]  # Change this list to decide what to record! 
-                                # e.g., use [3] if you only want to add a 4th sign.
+CAMERA_INDEX = 1       
+CLASSES_TO_COLLECT = [25]  # Change this list to decide what to record! 
+                              # e.g., use [3] if you only want to add a 4th sign.
 
 def setup_directory(class_name):
     """

@@ -62,11 +62,21 @@ def main():
     print(f"Processing images from '{DATA_DIR}'...")
 
     # 3. Loop through all folders (classes)
-    for dir_name in os.listdir(DATA_DIR):
-        # Skip hidden Mac files (.DS_Store)
-        if dir_name.startswith('.'):
-            continue
-            
+    
+    # First, get the list of folders
+    all_items = os.listdir(DATA_DIR)
+    
+    # Filter out hidden files (like .DS_Store) before we try to sort
+    dir_list = [d for d in all_items if not d.startswith('.')]
+    
+    # SORT NUMERICALLY: This forces order 0, 1, 2... 10 instead of 0, 1, 10, 2
+    try:
+        dir_list.sort(key=lambda x: int(x))
+    except ValueError:
+        print("[Info] Folder names are not numbers (e.g., 'A', 'B'), using alphabetical sort.")
+        dir_list.sort()
+
+    for dir_name in dir_list:
         class_path = os.path.join(DATA_DIR, dir_name)
         
         # Ensure it's actually a folder
